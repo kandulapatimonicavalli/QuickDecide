@@ -1,14 +1,20 @@
 # QuickDecide
 
-An anti-indecision restaurant picker REST API built with **Java 17** and **Spring Boot 3**.
+An anti-indecision picker REST API built with **Java 17** and **Spring Boot 3**.
 
-Can't decide where to eat? Add your favorite spots and let **Spin** pick one at random — optionally filtered by cuisine type.
+Can't decide where to eat or what to do? Add your favorite **restaurants** and **activities**, then let **Spin** pick one at random — optionally filtered by cuisine or activity type.
 
 ## Features
 
+### Restaurants
 - Add and list restaurants (name, cuisine type, price rating 1–3)
 - Filter restaurants by cuisine type
-- **Spin** endpoint — randomly selects one restaurant from the list
+- **Spin** — randomly selects one restaurant
+
+### Activities
+- Add and list activities (name, type — e.g. physical, boardgame, outdoor)
+- Filter activities by type
+- **Spin** — randomly selects one activity
 
 ## Tech Stack
 
@@ -24,9 +30,12 @@ Can't decide where to eat? Add your favorite spots and let **Spin** pick one at 
 ```
 src/main/java/com/quickdecide/
 ├── QuickDecideApplication.java   # App entry point
-├── Restaurant.java               # Entity (database model)
-├── RestaurantRepository.java     # Data access layer
-└── RestaurantController.java     # REST API endpoints
+├── Restaurant.java               # Restaurant entity
+├── RestaurantRepository.java     # Restaurant data access
+├── RestaurantController.java     # Restaurant REST endpoints
+├── Activity.java                   # Activity entity
+├── ActivityRepository.java       # Activity data access
+└── ActivityController.java       # Activity REST endpoints
 ```
 
 ## Prerequisites
@@ -45,6 +54,8 @@ Server starts at: `http://localhost:8080`
 
 ## API Endpoints
 
+### Restaurants
+
 | Method | URL | Description |
 |--------|-----|-------------|
 | `POST` | `/api/restaurants` | Add a new restaurant |
@@ -53,7 +64,7 @@ Server starts at: `http://localhost:8080`
 | `GET` | `/api/restaurants/spin` | Random pick (all) |
 | `GET` | `/api/restaurants/spin?cuisineType=Italian` | Random pick (filtered) |
 
-### Example POST body
+**Example POST body:**
 
 ```json
 {
@@ -65,13 +76,42 @@ Server starts at: `http://localhost:8080`
 
 `priceRating`: `1` = $, `2` = $$, `3` = $$$
 
+---
+
+### Activities
+
+| Method | URL | Description |
+|--------|-----|-------------|
+| `POST` | `/api/activities` | Add a new activity |
+| `GET` | `/api/activities` | Get all activities |
+| `GET` | `/api/activities?type=physical` | Filter by type |
+| `GET` | `/api/activities/spin` | Random pick (all) |
+| `GET` | `/api/activities/spin?type=boardgame` | Random pick (filtered) |
+
+**Example POST body:**
+
+```json
+{
+  "name": "Bowling",
+  "type": "physical"
+}
+```
+
+**Activity type examples:** `physical`, `boardgame`, `outdoor`, `creative`
+
 ## Testing
 
-Use **Postman** or any HTTP client:
+Use **Postman** or any HTTP client.
 
+**Restaurants:**
 1. `POST http://localhost:8080/api/restaurants` with JSON body above
 2. `GET http://localhost:8080/api/restaurants` to list all
 3. `GET http://localhost:8080/api/restaurants/spin` to spin
+
+**Activities:**
+1. `POST http://localhost:8080/api/activities` with JSON body above
+2. `GET http://localhost:8080/api/activities` to list all
+3. `GET http://localhost:8080/api/activities/spin` to spin
 
 ## H2 Console (optional)
 
@@ -80,3 +120,5 @@ While the app is running: `http://localhost:8080/h2-console`
 - JDBC URL: `jdbc:h2:mem:quickdecide`
 - Username: `sa`
 - Password: *(leave empty)*
+
+Tables: `restaurant`, `activity`
